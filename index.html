@@ -10,7 +10,6 @@
 <style>
 :root{
   --bg:#07070a;
-  --panel:#0e0e14;
   --line:#1c1c26;
   --txt:#e6e6f0;
   --dim:#6a6a7a;
@@ -24,14 +23,13 @@ html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--txt);
   font:13px/1.55 "Courier New",monospace;overflow:hidden}
 body{display:flex;flex-direction:column}
 
-/* Écran d'accueil SPGM */
+/* Écran d'accueil SPGM — version allégée */
 #splash{
   position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:18px;z-index:10;
   background:radial-gradient(circle at 50% 40%,#15152a 0%,#07070a 70%);
-  transition:opacity .45s ease,visibility .45s ease;
 }
-#splash.hide{opacity:0;visibility:hidden}
+#splash.hide{display:none}
 #splash .brand{
   font-size:clamp(72px,16vw,180px);
   font-weight:900;
@@ -39,12 +37,7 @@ body{display:flex;flex-direction:column}
   line-height:1;
   background:linear-gradient(180deg,#ffffff 0%,#8a7dff 55%,#3d2cff 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 0 60px rgba(138,125,255,.35);
-  animation:glow 3.2s ease-in-out infinite alternate;
-}
-@keyframes glow{
-  from{filter:drop-shadow(0 0 10px rgba(138,125,255,.25))}
-  to{filter:drop-shadow(0 0 40px rgba(138,125,255,.6))}
+  filter:drop-shadow(0 0 20px rgba(138,125,255,.4));
 }
 #splash .sub{color:var(--dim);letter-spacing:.35em;font-size:12px;text-transform:uppercase}
 #splash .ver{
@@ -52,38 +45,25 @@ body{display:flex;flex-direction:column}
   border:1px solid var(--line);padding:6px 14px;border-radius:999px;
 }
 #splash .hint{color:var(--dim);font-size:11px;letter-spacing:.15em;margin-top:6px}
-#splash .scan{
-  width:min(60vw,420px);height:2px;background:#15151f;position:relative;overflow:hidden;
-  border-radius:2px;
-}
-#splash .scan::after{
-  content:"";position:absolute;inset:0;width:35%;
-  background:linear-gradient(90deg,transparent,var(--accent),transparent);
-  animation:scan 1.6s linear infinite;
-}
-@keyframes scan{from{left:-35%}to{left:100%}}
 
-/* Bouton LANCER (dans le splash) */
+/* Bouton LANCER */
 #run{
   padding:14px 42px;background:transparent;color:#fff;
   border:1px solid var(--accent);border-radius:999px;
   font:600 14px "Courier New",monospace;letter-spacing:.4em;cursor:pointer;
-  text-transform:uppercase;transition:all .25s ease;
-  box-shadow:0 0 0 rgba(138,125,255,0);
+  text-transform:uppercase;transition:background .15s ease,border-color .15s ease;
   margin-top:8px;
 }
 #run:hover:not(:disabled){
   background:var(--accent);color:#000;
-  box-shadow:0 0 30px rgba(138,125,255,.55);
-  transform:translateY(-1px);
 }
-#run:disabled{color:var(--dim);border-color:var(--line);cursor:default;box-shadow:none}
+#run:disabled{color:var(--dim);border-color:var(--line);cursor:default}
 
 /* Header */
 #hdr{
   padding:12px 18px;border-bottom:1px solid var(--line);
   display:flex;align-items:center;gap:12px;flex:0 0 auto;
-  background:linear-gradient(180deg,#0b0b12,#08080d);
+  background:#0b0b12;
 }
 #hdr b{font-size:13px;font-weight:700;letter-spacing:.25em;color:#fff}
 #hdr span{font-size:11px;letter-spacing:.15em;color:var(--dim)}
@@ -94,17 +74,16 @@ body{display:flex;flex-direction:column}
 }
 #hdr .st.ok{color:#000;background:var(--ok);border-color:var(--ok)}
 #hdr .st.bad{color:var(--bad);border-color:var(--bad)}
-#hdr .st.run{color:var(--accent);border-color:var(--accent);animation:pulse 1.2s infinite}
-@keyframes pulse{50%{opacity:.55}}
+#hdr .st.run{color:var(--accent);border-color:var(--accent)}
 
 #bar{height:2px;background:#11111a;flex:0 0 2px}
-#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 #bar.bad i{background:var(--bad)}
 #bar.ok i{background:var(--ok)}
 
 #log{
   flex:1 1 auto;overflow-y:auto;padding:14px 18px;
-  white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.7;
+  white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.6;
   color:#c8c8d8;background:#09090f;
 }
 #log .ok{color:var(--ok)}
@@ -112,11 +91,10 @@ body{display:flex;flex-direction:column}
 #log .warn{color:var(--warn)}
 #log .dim{color:var(--dim)}
 
-/* Footer */
 #foot{
-  padding:14px 18px;border-top:1px solid var(--line);flex:0 0 auto;
+  padding:12px 18px;border-top:1px solid var(--line);flex:0 0 auto;
   display:flex;align-items:center;gap:16px;justify-content:center;
-  background:linear-gradient(180deg,#08080d,#0b0b12);
+  background:#0b0b12;
 }
 #foot .credit{color:var(--dim);font-size:11px;letter-spacing:.25em}
 
@@ -126,12 +104,10 @@ body{display:flex;flex-direction:column}
 </head>
 <body>
 
-<!-- Écran d'accueil SPGM -->
 <div id="splash">
   <div class="brand">SPGM</div>
   <div class="sub">PS4 14.05</div>
   <div class="ver">WEBKIT · GOLDHEN</div>
-  <div class="scan"></div>
   <button id="run" type="button">LANCER</button>
   <div class="hint">PRÊT — CLIQUEZ SUR LANCER</div>
 </div>
@@ -854,7 +830,7 @@ function run(){
                     plog("X1408S-MC-FOUND","found="+found+"/"+list.length);
                     return res;
                   };
-                  var PARK_N=36;
+                  var PARK_N=16;
                   var parkSpecs=new Array(PARK_N);
                   await Promise.all(Array.apply(null,{length:PARK_N}).map(function(_,piw){
                     return (async function(){
@@ -923,7 +899,6 @@ function run(){
                     await rig1.rpc("writeU32",Number(addr&0xffffffffn),Number((addr>>32n)&0xffffffffn),w);
                   };
                   var rdLow=async function(addr,count){ return await rig1.rpc("readU32",Number(addr&0xffffffffn),Number((addr>>32n)&0xffffffffn),count); };
-                  var rdBatch=async function(reqs){ return await rig1.rpc("readU32Batch", reqs); };
                   SYSOFF[999]=-0x5a70n;
                   var MBUF=PAD+0x980n;
                   RW.write64(MBUF,0x1122334455667788n);
@@ -1022,11 +997,7 @@ function run(){
                     else {
                       var hb=new Array(48).fill(0); put64b(hb,0x08,SAFE_OPS); put32b(hb,0x24,3); put32b(hb,0x28,1);
                       await wrChunk(ha,hb);
-                      var hbRes=await rdBatch([
-                        {lo:Number((ha+8n)&0xffffffffn), hi:Number(((ha+8n)>>32n)&0xffffffffn), count:1},
-                        {lo:Number((ha+0x24n)&0xffffffffn), hi:Number(((ha+0x24n)>>32n)&0xffffffffn), count:2}
-                      ]);
-                      var hv8=hbRes[0], hv24=hbRes[1];
+                      var hv8=await rdLow(ha+8n,1), hv24=await rdLow(ha+0x24n,2);
                       if(((hv8[0]>>>0)!==0x7000) || ((hv24[0]>>>0)!==3) || ((hv24[1]>>>0)!==1)){ highOk=false; highMap.push(mk+":VBAD:0x"+(hv8[0]>>>0).toString(16)+"/"+(hv24[0]>>>0).toString(16)+"/"+(hv24[1]>>>0).toString(16)); }
                       else highMap.push(mk+":OK");
                     }
@@ -1780,7 +1751,7 @@ document.getElementById("b").onclick=__go;
   var btn = document.getElementById("b");
   var goldBtn = document.getElementById("btn-hen");
   var lines = [];
-  var LOGMAX = 400;
+  var LOGMAX = 120;
   var origPlog = window.plog;
 
   function setSt(text, cls) {
@@ -1804,7 +1775,7 @@ document.getElementById("b").onclick=__go;
     if (cls) row.className = cls;
     logEl.appendChild(row);
     while (logEl.childNodes.length > LOGMAX) logEl.removeChild(logEl.firstChild);
-    logEl.scrollTop = logEl.scrollHeight;
+    // pas de scrollTop forcé : gain de fluidité
   }
   var sentDone = false;
   function sendTail(reason) {
