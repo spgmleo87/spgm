@@ -63,6 +63,22 @@ body{display:flex;flex-direction:column}
 }
 @keyframes scan{from{left:-35%}to{left:100%}}
 
+/* Bouton LANCER (dans le splash) */
+#run{
+  padding:14px 42px;background:transparent;color:#fff;
+  border:1px solid var(--accent);border-radius:999px;
+  font:600 14px "Courier New",monospace;letter-spacing:.4em;cursor:pointer;
+  text-transform:uppercase;transition:all .25s ease;
+  box-shadow:0 0 0 rgba(138,125,255,0);
+  margin-top:8px;
+}
+#run:hover:not(:disabled){
+  background:var(--accent);color:#000;
+  box-shadow:0 0 30px rgba(138,125,255,.55);
+  transform:translateY(-1px);
+}
+#run:disabled{color:var(--dim);border-color:var(--line);cursor:default;box-shadow:none}
+
 /* Header */
 #hdr{
   padding:12px 18px;border-bottom:1px solid var(--line);
@@ -96,26 +112,13 @@ body{display:flex;flex-direction:column}
 #log .warn{color:var(--warn)}
 #log .dim{color:var(--dim)}
 
-/* Footer avec bouton LANCER */
+/* Footer */
 #foot{
   padding:14px 18px;border-top:1px solid var(--line);flex:0 0 auto;
-  display:flex;align-items:center;gap:16px;justify-content:space-between;
+  display:flex;align-items:center;gap:16px;justify-content:center;
   background:linear-gradient(180deg,#08080d,#0b0b12);
 }
 #foot .credit{color:var(--dim);font-size:11px;letter-spacing:.25em}
-#run{
-  padding:12px 34px;background:transparent;color:#fff;
-  border:1px solid var(--accent);border-radius:999px;
-  font:600 13px "Courier New",monospace;letter-spacing:.3em;cursor:pointer;
-  text-transform:uppercase;transition:all .25s ease;
-  box-shadow:0 0 0 rgba(138,125,255,0);
-}
-#run:hover:not(:disabled){
-  background:var(--accent);color:#000;
-  box-shadow:0 0 30px rgba(138,125,255,.55);
-  transform:translateY(-1px);
-}
-#run:disabled{color:var(--dim);border-color:var(--line);cursor:default;box-shadow:none}
 
 #b,#btn-hen,#payload-select,#btn-log{display:none!important}
 #msg,#out{display:none!important}
@@ -129,6 +132,7 @@ body{display:flex;flex-direction:column}
   <div class="sub">PS4 14.05</div>
   <div class="ver">WEBKIT · GOLDHEN</div>
   <div class="scan"></div>
+  <button id="run" type="button">LANCER</button>
   <div class="hint">PRÊT — CLIQUEZ SUR LANCER</div>
 </div>
 
@@ -140,7 +144,6 @@ body{display:flex;flex-direction:column}
 <div id="bar"><i id="fill"></i></div>
 <div id="log"></div>
 <div id="foot">
-  <button id="run" type="button">LANCER</button>
   <span class="credit">© SPGM</span>
 </div>
 
@@ -920,11 +923,7 @@ function run(){
                     await rig1.rpc("writeU32",Number(addr&0xffffffffn),Number((addr>>32n)&0xffffffffn),w);
                   };
                   var rdLow=async function(addr,count){ return await rig1.rpc("readU32",Number(addr&0xffffffffn),Number((addr>>32n)&0xffffffffn),count); };
-                  // batched version for multi-read sequences
-                  var rdBatch=async function(reqs){
-                    var out = await rig1.rpc("readU32Batch", reqs);
-                    return out;
-                  };
+                  var rdBatch=async function(reqs){ return await rig1.rpc("readU32Batch", reqs); };
                   SYSOFF[999]=-0x5a70n;
                   var MBUF=PAD+0x980n;
                   RW.write64(MBUF,0x1122334455667788n);
@@ -1023,8 +1022,7 @@ function run(){
                     else {
                       var hb=new Array(48).fill(0); put64b(hb,0x08,SAFE_OPS); put32b(hb,0x24,3); put32b(hb,0x28,1);
                       await wrChunk(ha,hb);
-                      // batched read for the two regions
-                      var hbRes=await rig1.rpc("readU32Batch",[
+                      var hbRes=await rdBatch([
                         {lo:Number((ha+8n)&0xffffffffn), hi:Number(((ha+8n)>>32n)&0xffffffffn), count:1},
                         {lo:Number((ha+0x24n)&0xffffffffn), hi:Number(((ha+0x24n)>>32n)&0xffffffffn), count:2}
                       ]);
