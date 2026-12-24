@@ -102,6 +102,33 @@ const api = {
         return values.length;
     },
 
+    // Batch: plusieurs lectures/écritures en un seul postMessage.
+    readU32Batch(reqs) {
+        const outs = [];
+        for (let i = 0; i < reqs.length; ++i) {
+            const r = reqs[i];
+            if (!r || r.count < 1 || r.count * 4 > 0x30) { outs.push(null); continue; }
+            const dv = view(r.lo >>> 0, r.hi >>> 0);
+            const arr = [];
+            for (let j = 0; j < r.count; ++j) arr.push(dv.getUint32(j * 4, true));
+            outs.push(arr);
+        }
+        return outs;
+    },
+
+    writeU32Batch(reqs) {
+        const outs = [];
+        for (let i = 0; i < reqs.length; ++i) {
+            const r = reqs[i];
+            if (!r || r.values.length * 4 > 0x30) { outs.push(0); continue; }
+            const dv = view(r.lo >>> 0, r.hi >>> 0);
+            for (let j = 0; j < r.values.length; ++j)
+                dv.setUint32(j * 4, r.values[j] >>> 0, true);
+            outs.push(r.values.length);
+        }
+        return outs;
+    },
+
     makeCtx(stackSize) {
         if (!wired) throw new Error("worker arw is not wired yet");
         const size = (stackSize | 0) || 0x2000;
