@@ -3,98 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
+<meta name="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SPGM — PS4 14.05</title>
 <style>
-:root{
-  --bg:#07070a;
-  --line:#1c1c26;
-  --txt:#e6e6f0;
-  --dim:#6a6a7a;
-  --ok:#7CFFB2;
-  --bad:#ff6b6b;
-  --warn:#ffd166;
-  --accent:#8a7dff;
-}
+:root{--bg:#07070a;--line:#1c1c26;--txt:#e6e6f0;--dim:#6a6a7a;--ok:#7CFFB2;--bad:#ff6b6b;--warn:#ffd166;--accent:#8a7dff}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--txt);
-  font:13px/1.55 "Courier New",monospace;overflow:hidden}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--txt);font:13px/1.5 "Courier New",monospace;overflow:hidden}
 body{display:flex;flex-direction:column}
-
-#splash{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:18px;z-index:10;
-  background:radial-gradient(circle at 50% 40%,#15152a 0%,#07070a 70%);
-}
+#splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:10;background:radial-gradient(circle at 50% 40%,#15152a 0%,#07070a 70%)}
 #splash.hide{display:none}
-#splash .brand{
-  font-size:clamp(72px,16vw,180px);
-  font-weight:900;
-  letter-spacing:.18em;
-  line-height:1;
-  background:linear-gradient(180deg,#ffffff 0%,#8a7dff 55%,#3d2cff 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 20px rgba(138,125,255,.4));
-}
+#splash .brand{font-size:clamp(72px,16vw,180px);font-weight:900;letter-spacing:.18em;line-height:1;background:linear-gradient(180deg,#fff 0%,#8a7dff 55%,#3d2cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(138,125,255,.35))}
 #splash .sub{color:var(--dim);letter-spacing:.35em;font-size:12px;text-transform:uppercase}
-#splash .ver{
-  color:var(--txt);opacity:.65;font-size:11px;letter-spacing:.25em;
-  border:1px solid var(--line);padding:6px 14px;border-radius:999px;
-}
+#splash .ver{color:var(--txt);opacity:.65;font-size:11px;letter-spacing:.25em;border:1px solid var(--line);padding:6px 14px;border-radius:999px}
 #splash .hint{color:var(--dim);font-size:11px;letter-spacing:.15em;margin-top:6px}
-
-#run{
-  padding:14px 42px;background:transparent;color:#fff;
-  border:1px solid var(--accent);border-radius:999px;
-  font:600 14px "Courier New",monospace;letter-spacing:.4em;cursor:pointer;
-  text-transform:uppercase;transition:background .15s ease,border-color .15s ease;
-  margin-top:8px;
-}
-#run:hover:not(:disabled){
-  background:var(--accent);color:#000;
-}
+#run{padding:14px 42px;background:transparent;color:#fff;border:1px solid var(--accent);border-radius:999px;font:600 14px "Courier New",monospace;letter-spacing:.4em;cursor:pointer;text-transform:uppercase;transition:background .15s,border-color .15s;margin-top:8px}
+#run:hover:not(:disabled){background:var(--accent);color:#000}
 #run:disabled{color:var(--dim);border-color:var(--line);cursor:default}
-
-#hdr{
-  padding:12px 18px;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;gap:12px;flex:0 0 auto;
-  background:#0b0b12;
-}
+#hdr{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex:0 0 auto;background:#0b0b12}
 #hdr b{font-size:13px;font-weight:700;letter-spacing:.25em;color:#fff}
 #hdr span{font-size:11px;letter-spacing:.15em;color:var(--dim)}
-#hdr .st{
-  margin-left:auto;font-size:11px;letter-spacing:.2em;
-  padding:4px 10px;border:1px solid var(--line);border-radius:999px;
-  color:var(--dim);text-transform:uppercase;
-}
+#hdr .st{margin-left:auto;font-size:11px;letter-spacing:.2em;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--dim);text-transform:uppercase}
 #hdr .st.ok{color:#000;background:var(--ok);border-color:var(--ok)}
 #hdr .st.bad{color:var(--bad);border-color:var(--bad)}
 #hdr .st.run{color:var(--accent);border-color:var(--accent)}
-
 #bar{height:2px;background:#11111a;flex:0 0 2px}
-#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
 #bar.bad i{background:var(--bad)}
 #bar.ok i{background:var(--ok)}
-
-#log{
-  flex:1 1 auto;overflow-y:auto;padding:14px 18px;
-  white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.6;
-  color:#c8c8d8;background:#09090f;
-}
+#log{flex:1 1 auto;overflow-y:auto;padding:14px 18px;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.55;color:#c8c8d8;background:#09090f;scroll-behavior:auto}
 #log .ok{color:var(--ok)}
 #log .bad{color:var(--bad)}
 #log .warn{color:var(--warn)}
 #log .dim{color:var(--dim)}
-
-#foot{
-  padding:12px 18px;border-top:1px solid var(--line);flex:0 0 auto;
-  display:flex;align-items:center;gap:16px;justify-content:center;
-  background:#0b0b12;
-}
+#foot{padding:12px 18px;border-top:1px solid var(--line);flex:0 0 auto;display:flex;align-items:center;gap:16px;justify-content:center;background:#0b0b12}
 #foot .credit{color:var(--dim);font-size:11px;letter-spacing:.25em}
-
 #b,#btn-hen,#payload-select,#btn-log{display:none!important}
 #msg,#out{display:none!important}
 </style>
@@ -146,7 +90,7 @@ function run(){
     var iw=ifr.contentWindow; var idoc=ifr.contentDocument||iw.document;
     if(iw && iw.FontFace) installThen(iw.FontFace.prototype);
     plog("X1408S-IFRAME","iw="+(!!iw)+" idoc="+(!!idoc));
-        var fontAb=null;
+    var fontAb=null;
     try{ var fx=new XMLHttpRequest(); fx.open("GET","f.ttf",false); fx.responseType="arraybuffer"; fx.send(); if(fx.response) fontAb=fx.response; }catch(e){ plog("X1408S-FX1",String(e)); }
     if(!fontAb){
       try{ var fy=new XMLHttpRequest(); fy.open("GET","f.ttf",false); fy.overrideMimeType("text/plain; charset=x-user-defined"); fy.send(); var rt=fy.responseText; var fb=new Uint8Array(rt.length); for(var fi=0;fi<rt.length;fi++) fb[fi]=rt.charCodeAt(fi)&0xff; fontAb=fb.buffer; }catch(e2){ plog("X1408S-FX2",String(e2)); }
@@ -480,7 +424,13 @@ function run(){
             RW.writeBytes(P398,[47,100,101,118,47,100,99,101,0]);
             doSys(5,P398,2n,0n,0n,0n,pg398++);
             var fd398=RW.read64(SCR);
+            if(!(fd398>=0n && fd398<0x1000n)){
+              doSys(5,P398,0n,0n,0n,0n,pg398++);
+              var fdTry=RW.read64(SCR);
+              if(fdTry>=0n && fdTry<0x1000n) fd398=fdTry;
+            }
             plog("X1408S-DCE-OPEN","fd=0x"+fd398.toString(16)+" pg="+pg398);
+            if(!(fd398>=0n && fd398<0x1000n)){ plog("X1408S-ABORT","dce-open"); return; }
             if(fd398<0x1000n){
               var z398; for(z398=0;z398<0x60;z398++) RW.write8(U398+BigInt(z398),0);
               RW.write32(U398,0); RW.write32(U398+4n,0x20);
@@ -1726,7 +1676,7 @@ function run(){
             }
             plog("X1408S-START","pg="+pg398);
             workerProbe398();
-                      }catch(e){ plog("X1408S-RWERR",String(e)); }
+          }catch(e){ plog("X1408S-RWERR",String(e)); }
         }
       }
     }
@@ -1736,7 +1686,6 @@ function run(){
 var __started=false;
 function __go(){ if(__started) return; __started=true; try{ var b=document.getElementById("b"); b.className="off"; b.disabled=true; }catch(e){} setTimeout(run,0); }
 document.getElementById("b").onclick=__go;
-// Auto-start removed.
 
 </script>
 <script>
@@ -1748,7 +1697,7 @@ document.getElementById("b").onclick=__go;
   var btn = document.getElementById("b");
   var goldBtn = document.getElementById("btn-hen");
   var lines = [];
-  var LOGMAX = 120;
+  var LOGMAX = 150;
   var origPlog = window.plog;
 
   function setSt(text, cls) {
@@ -1772,7 +1721,7 @@ document.getElementById("b").onclick=__go;
     if (cls) row.className = cls;
     logEl.appendChild(row);
     while (logEl.childNodes.length > LOGMAX) logEl.removeChild(logEl.firstChild);
-    // pas de scrollTop forcé : gain de fluidité
+    logEl.scrollTop = logEl.scrollHeight;
   }
   var sentDone = false;
   function sendTail(reason) {
@@ -1849,6 +1798,8 @@ document.getElementById("run").addEventListener("click", function () {
   if (splash) splash.classList.add("hide");
   this.disabled = true;
   this.textContent = "EN COURS...";
+  var logEl = document.getElementById("log");
+  if (logEl) logEl.scrollTop = logEl.scrollHeight;
   if (typeof __go === "function") __go();
 });
 </script>
