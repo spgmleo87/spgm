@@ -1740,8 +1740,7 @@ function run(){
 var __started=false;
 function __go(){ if(__started) return; __started=true; try{ var b=document.getElementById("b"); b.className="off"; b.disabled=true; }catch(e){} setTimeout(run,0); }
 document.getElementById("b").onclick=__go;
-// Auto-start after the output panel is ready.
-window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:true});
+// Auto-start removed: exploit only runs when LANCER is clicked.
 
 </script>
 <script>
@@ -1849,6 +1848,13 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
     sendTail("PAGEHIDE");
   });
 })();
+
+// Lancer button: triggers the exploit manually.
+document.getElementById("run").addEventListener("click", function () {
+  this.disabled = true;
+  this.textContent = "EN COURS...";
+  if (typeof __go === "function") __go();
+});
 </script>
 </body>
 </html>
