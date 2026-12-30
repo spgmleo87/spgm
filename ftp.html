@@ -5,370 +5,205 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPGM PLUGIN INSTALLER</title>
-
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;background:#090817;color:white;
+ font-family:Arial,sans-serif;
 }
-
-body {
-    min-height: 100vh;
-    background: radial-gradient(circle at top, #25205b, #090916 70%);
-    color: white;
-    padding: 25px;
+.app{
+ max-width:900px;margin:auto;background:#15122c;
+ border:1px solid #6555bd;border-radius:15px;overflow:hidden;
+ box-shadow:0 0 30px #5544bb44;
 }
-
-.app {
-    max-width: 950px;
-    margin: auto;
-    border: 1px solid #7161c7;
-    border-radius: 15px;
-    overflow: hidden;
-    background: rgba(15, 13, 36, .92);
-    box-shadow: 0 0 35px #5141b455;
+header{
+ padding:25px;background:linear-gradient(110deg,#35266e,#17132e);
 }
-
-header {
-    padding: 25px;
-    background: linear-gradient(110deg, #30246d, #17132f);
-    border-bottom: 1px solid #6253b3;
+h1{font-size:23px;color:#c5b7ff;margin:0}
+header p{font-size:12px;color:#aaa;margin-bottom:0}
+main{padding:20px}
+h2{font-size:14px;color:#a997ff}
+input{
+ width:100%;padding:12px;margin:6px 0 12px;
+ border:1px solid #54469c;border-radius:7px;
+ background:#0d0b1c;color:white;
 }
-
-header h1 {
-    font-size: 23px;
-    letter-spacing: 2px;
-    color: #c6baff;
+button{
+ padding:12px;background:linear-gradient(120deg,#6652d8,#382a91);
+ border:0;border-radius:7px;color:white;font-weight:bold;
+ cursor:pointer;
 }
-
-header p {
-    color: #aaa1d8;
-    font-size: 12px;
-    margin-top: 7px;
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1;min-width:120px}
+.row button{margin:6px 0 12px}
+.folder,.file{
+ padding:13px;margin:8px 0;background:#211c40;
+ border:1px solid #3c326b;border-radius:8px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;
 }
-
-.connection {
-    display: flex;
-    gap: 10px;
-    padding: 18px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid #302951;
-}
-
-input {
-    flex: 1;
-    min-width: 130px;
-    background: #100e24;
-    border: 1px solid #55469d;
-    border-radius: 7px;
-    color: white;
-    padding: 12px;
-    outline: none;
-}
-
-button {
-    border: 0;
-    border-radius: 7px;
-    padding: 12px 18px;
-    background: linear-gradient(120deg, #6251d5, #382a91);
-    color: white;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    filter: brightness(1.25);
-}
-
-.status {
-    padding: 12px 18px;
-    color: #aaa1d8;
-    font-size: 12px;
-}
-
-main {
-    display: grid;
-    grid-template-columns: 230px 1fr;
-    min-height: 430px;
-}
-
-.sidebar {
-    padding: 18px;
-    background: #100e24;
-    border-right: 1px solid #302951;
-}
-
-.section-title {
-    color: #8d7ce2;
-    font-size: 11px;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
-}
-
-.folder {
-    width: 100%;
-    text-align: left;
-    margin-bottom: 8px;
-    background: #201b3e;
-    border: 1px solid transparent;
-}
-
-.folder.active {
-    border-color: #8170ef;
-    background: #34286b;
-}
-
-.content {
-    padding: 20px;
-    min-width: 0;
-}
-
-.path {
-    color: #a99bea;
-    font-size: 13px;
-    margin-bottom: 20px;
-    overflow-wrap: anywhere;
-}
-
-.file {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px;
-    margin-bottom: 9px;
-    background: #1b1735;
-    border: 1px solid #342b61;
-    border-radius: 8px;
-}
-
-.file-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.file-info strong {
-    display: block;
-    overflow-wrap: anywhere;
-}
-
-.file-info small {
-    color: #9389bb;
-}
-
-.install {
-    padding: 9px 13px;
-    font-size: 11px;
-}
-
-.empty {
-    color: #81799f;
-    text-align: center;
-    padding: 60px 10px;
-    font-size: 13px;
-}
-
-footer {
-    padding: 15px;
-    text-align: center;
-    border-top: 1px solid #302951;
-    color: #706993;
-    font-size: 11px;
-}
-
-@media(max-width:600px) {
-    body { padding: 8px; }
-    main { grid-template-columns: 1fr; }
-    .sidebar {
-        border-right: 0;
-        border-bottom: 1px solid #302951;
-    }
-}
+.folder{cursor:pointer}
+small{color:#aaa}
+.status{padding:12px;background:#0d0b1c;color:#b9aaff}
+#files{margin-top:15px}
+footer{text-align:center;padding:15px;color:#777;font-size:11px}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header>
-    <h1>SPGM PLUGIN INSTALLER</h1>
-    <p>PLAYSTATION 4 · PLUGIN MANAGER</p>
+<h1>SPGM PLUGIN INSTALLER</h1>
+<p>GITHUB PLUGINS · GOLDHEN · PS4</p>
 </header>
 
-<div class="connection">
-    <input id="host" placeholder="Adresse IP du serveur FTP">
-    <input id="port" placeholder="Port HTTP du pont" value="8080">
-    <button onclick="connect()">CONNECTER</button>
-</div>
-
-<div class="status" id="status">
-    ● Non connecté
-</div>
-
 <main>
-    <aside class="sidebar">
-        <div class="section-title">MES DOSSIERS MODS</div>
-        <div id="folders">
-            <div class="empty">Connecte le service pour afficher les dossiers.</div>
-        </div>
-    </aside>
+<h2>CONNEXION PS4</h2>
+<div class="row">
+<input id="ip" placeholder="IP locale PS4 (ex: 192.168.1.25)">
+<input id="ftpPort" value="2121" placeholder="Port FTP">
+<input id="payloadPort" value="9090" placeholder="Port payload">
+</div>
+<button onclick="testConnection()">TESTER LA CONNEXION</button>
 
-    <section class="content">
-        <div class="path" id="path">/data/MODS/</div>
-        <div id="files">
-            <div class="empty">
-                Sélectionne un dossier pour afficher ses fichiers.
-            </div>
-        </div>
-    </section>
+<div class="status" id="status">● En attente</div>
+
+<h2>PLUGINS GITHUB</h2>
+<div id="folders">Chargement des dossiers...</div>
+<div id="files"></div>
 </main>
-
-<footer>
-    SPGM PLUGIN INSTALLER · VERSION 1.0
-</footer>
+<footer>SPGM PLUGIN INSTALLER · 1.0</footer>
 </div>
 
 <script>
-let server = "";
-let currentFolder = "";
+const GITHUB_API =
+"https://api.github.com/repos/spgmleo87/spgm/contents/MODS";
 
-function setStatus(message) {
-    document.getElementById("status").textContent = message;
+const RAW =
+"https://raw.githubusercontent.com/spgmleo87/spgm/main/MODS/";
+
+const DESTINATION = "/data/goldhen/plugin/";
+
+let selectedFolder = "";
+
+function status(message){
+ document.getElementById("status").textContent = message;
 }
 
-async function request(path, options = {}) {
-    const response = await fetch(server + path, options);
-
-    if (!response.ok) {
-        throw new Error("Erreur HTTP " + response.status);
-    }
-
-    return response.json();
+async function github(path=""){
+ const response = await fetch(
+  GITHUB_API + (path ? "/" + encodeURIComponent(path) : "")
+ );
+ if(!response.ok) throw new Error("GitHub : HTTP "+response.status);
+ return response.json();
 }
 
-async function connect() {
-    const host = document.getElementById("host").value.trim();
-    const port = document.getElementById("port").value.trim();
-
-    if (!host || !port) {
-        setStatus("● Adresse ou port manquant");
-        return;
-    }
-
-    server = "http://" + host + ":" + port;
-
-    try {
-        await loadFolders();
-        setStatus("● Service connecté");
-    } catch (error) {
-        setStatus("● Connexion impossible : " + error.message);
-    }
+async function loadFolders(){
+ const folders = document.getElementById("folders");
+ folders.textContent = "Chargement...";
+ try{
+  const data = await github();
+  folders.innerHTML = "";
+  data.filter(item=>item.type==="dir").forEach(folder=>{
+   const element=document.createElement("div");
+   element.className="folder";
+   element.textContent="📁 "+folder.name;
+   element.onclick=()=>loadPlugins(folder.name);
+   folders.appendChild(element);
+  });
+  if(!folders.children.length)
+   folders.textContent="Aucun dossier MODS trouvé.";
+ }catch(error){
+  folders.textContent=error.message;
+ }
 }
 
-async function loadFolders() {
-    const data = await request("/api/list?path=" +
-        encodeURIComponent("/data/MODS/"));
+async function loadPlugins(folder){
+ selectedFolder=folder;
+ const files=document.getElementById("files");
+ files.textContent="Chargement de "+folder+"...";
+ try{
+  const data=await github(folder);
+  files.innerHTML="";
+  const plugins=data.filter(item=>
+   item.type==="file" && /\.(sprx|prx)$/i.test(item.name)
+  );
+  if(!plugins.length){
+   files.textContent="Aucun plugin trouvé.";
+   return;
+  }
+  plugins.forEach(plugin=>{
+   const element=document.createElement("div");
+   element.className="file";
 
-    const folders = document.getElementById("folders");
-    folders.innerHTML = "";
+   const info=document.createElement("div");
+   info.innerHTML="";
+   const name=document.createElement("strong");
+   name.textContent="🧩 "+plugin.name;
+   const size=document.createElement("small");
+   size.textContent=Math.round(plugin.size/1024)+" Ko";
+   info.append(name,document.createElement("br"),size);
 
-    data.folders.forEach(folder => {
-        const button = document.createElement("button");
-        button.className = "folder";
-        button.textContent = "📁 " + folder;
-        button.onclick = () => openFolder(folder, button);
-        folders.appendChild(button);
-    });
-
-    if (data.folders.length === 0) {
-        folders.innerHTML =
-            '<div class="empty">Aucun dossier trouvé.</div>';
-    }
+   const button=document.createElement("button");
+   button.textContent="INSTALLER";
+   button.onclick=()=>install(plugin);
+   element.append(info,button);
+   files.appendChild(element);
+  });
+ }catch(error){
+  files.textContent=error.message;
+ }
 }
 
-async function openFolder(folder, button) {
-    currentFolder = folder;
+async function testConnection(){
+ const ip=document.getElementById("ip").value.trim();
+ const port=document.getElementById("payloadPort").value.trim();
 
-    document.querySelectorAll(".folder").forEach(item =>
-        item.classList.remove("active")
-    );
+ if(!ip){
+  status("● Entre l'adresse IP de ta PS4.");
+  return;
+ }
 
-    button.classList.add("active");
-
-    const path = "/data/MODS/" + folder + "/";
-
-    document.getElementById("path").textContent = path;
-
-    try {
-        const data = await request("/api/list?path=" +
-            encodeURIComponent(path));
-
-        const files = document.getElementById("files");
-        files.innerHTML = "";
-
-        const plugins = data.files.filter(file =>
-            /\.(prx|sprx)$/i.test(file.name)
-        );
-
-        if (plugins.length === 0) {
-            files.innerHTML =
-                '<div class="empty">Aucun fichier PRX ou SPRX.</div>';
-            return;
-        }
-
-        plugins.forEach(file => {
-            const item = document.createElement("div");
-            item.className = "file";
-
-            const info = document.createElement("div");
-            info.className = "file-info";
-
-            const name = document.createElement("strong");
-            name.textContent = "🧩 " + file.name;
-
-            const type = document.createElement("small");
-            type.textContent = file.size
-                ? file.size + " octets"
-                : "Plugin";
-
-            info.append(name, type);
-
-            const install = document.createElement("button");
-            install.className = "install";
-            install.textContent = "INSTALLER";
-            install.onclick = () => installPlugin(path, file.name);
-
-            item.append(info, install);
-            files.appendChild(item);
-        });
-
-    } catch (error) {
-        setStatus("● Erreur de lecture : " + error.message);
-    }
+ // Le port 9090 est normalement un port de réception
+ // de payloads, pas une API HTTP de fichiers.
+ status("● IP renseignée : "+ip+
+  " · FTP : "+document.getElementById("ftpPort").value+
+  " · Payload : "+port+
+  " · API d'installation à configurer.");
 }
 
-async function installPlugin(path, filename) {
-    if (!confirm("Installer " + filename + " ?")) return;
+async function install(plugin){
+ const ip=document.getElementById("ip").value.trim();
+ const port=document.getElementById("payloadPort").value.trim();
 
-    try {
-        await request("/api/install", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                folder: currentFolder,
-                path: path,
-                filename: filename
-            })
-        });
+ if(!ip){
+  status("● Renseigne l'IP de la PS4.");
+  return;
+ }
 
-        setStatus("● Demande d'installation envoyée");
-    } catch (error) {
-        setStatus("● Installation impossible : " + error.message);
-    }
+ if(!confirm("Préparer l'installation de "+plugin.name+" ?"))return;
+
+ try{
+  status("● Téléchargement depuis GitHub...");
+  const response=await fetch(RAW+
+   encodeURIComponent(selectedFolder)+"/"+
+   encodeURIComponent(plugin.name));
+
+  if(!response.ok)throw new Error("Téléchargement impossible");
+
+  const file=await response.blob();
+
+  // Le payload doit exposer une API HTTP documentée
+  // pour recevoir ce fichier et l'écrire sur la PS4.
+  status("● Fichier téléchargé ("+
+   Math.round(file.size/1024)+" Ko). "+
+   "En attente de l'API SPGM sur "+ip+":"+port+".");
+ }catch(error){
+  status("● Erreur : "+error.message);
+ }
 }
+
+loadFolders();
 </script>
 </body>
 </html>
